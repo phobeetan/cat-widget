@@ -1,0 +1,40 @@
+body {
+  margin: 0;
+  background: transparent;
+  font-family: sans-serif;
+  text-align: center;
+}
+
+#widget {
+  width: 280px;
+  height: 280px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+
+  -webkit-app-region: drag;
+}
+
+#cat {
+  font-size: 64px;
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  -webkit-app-region: no-drag; 
+}
+
+#meter {
+  width: 200px;
+  height: 20px;
+  border: 2px solid #333333;
+  margin: 10px auto;
+  border-radius: 8px;
+  overflow: hidden;
+  
+}
