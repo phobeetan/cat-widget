@@ -3,13 +3,19 @@
   <head>
     <meta charset="utf-8">
     <title>Cat Widget</title>
+    <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <h1 id="cat">🐱</h1>
-    <button id="feed">Feed</button>
-      #meter
+    <div id = "widget">
+      <img id = "cat" src = "assets/ragdoll_cat.png">
+      <div id = "meter">
+        <img id = "bar" src = "assets/bar_10.png" alt = "Hunger Bar">
+        <div id = "fill"></div>
+      </div>
+      <img id="feed" src="assets/feed_button.png" alt="Feed" style="cursor:pointer;">
+    </div>
 
-   
+    
    <script src="render.js"></script>
   </body>
 </html>
