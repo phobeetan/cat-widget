@@ -1,11 +1,18 @@
 {
   "name": "app1",
+  "productName": "Cat Pomodoro Widget",
+  "author": "Phoebe Tan",
   "version": "1.0.0",
   "main": "src/main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "package": "electron-builder build"
   },
   "devDependencies": {
-    "electron": "^38.1.2"
+    "electron": "^38.1.2",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.phobeetan.CatPomodoroWidget"
   }
 }
