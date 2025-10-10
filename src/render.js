@@ -42,17 +42,12 @@ window.addEventListener('DOMContentLoaded', () => {
       const mood = moods[currentMood];
       frame = (frame + 1) % mood.frames;
       cat.src = `assets/moods/${mood.name}/frame_${frame}.png`;
-    }, 250);
+    }, 300);
   }
 
   // mood changes
   function updateCatMood() {
     if (idleMode) return;
-
-    if (onBreak) {
-      currentMood = 0; //sleeps during break
-      return;
-    }
 
     const progress = 1 - time / fullTime; 
     let newMood = 0;
@@ -67,6 +62,18 @@ window.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  //break animation
+  if (onBreak){
+    currentMood = 0;
+    clearInterval(catAnimInterval);
+    let breakFrame = 0;
+    constBreakFrames = 4;
+    catAnimInterval = setInterval(() => {
+      breakFrame = (breakFrame + 1) % breakFrames;
+      cat.src = `assets/moods/break/frame_${breakFrame}.png`
+    }, 400)
+    return;
+  }
   // timer
   function updateTimerDisplay() {
     const minutes = Math.floor(time / 60);
@@ -93,12 +100,12 @@ window.addEventListener('DOMContentLoaded', () => {
           if (!onBreak) {
             onBreak = true;
             time = 5 * 60; // 5 min break
-            alert("Time for a break!");
+            alert("let's take a break!");
             startTimer();
           } else {
             onBreak = false;
             time = fullTime;
-            alert("Break’s over! Back to work!");
+            alert("let's get back to work!");
           }
 
           updateTimerDisplay();

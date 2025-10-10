@@ -102,7 +102,7 @@ body {
 }
 
 #reset.btn {
-  transform: translateY(-11px);
+  transform: translateY(-11px); /*separate align needed for reset button */
 }
 
 #pause {
