@@ -101,6 +101,10 @@ body {
   transform: scale(0.95);
 }
 
+#reset.btn {
+  transform: translateY(-11px);
+}
+
 #pause {
   display: none; /*no pause btn until timer starts */
 }
